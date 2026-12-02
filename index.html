@@ -14,13 +14,19 @@
     <script src="/assets/lead-source.js"></script>
     <script>
       (function () {
-        var SEND_TO = 'AW-18537296284/SX1UCMbuxaodEJzjoodF';
+        /* One Google Ads conversion action per channel. Messenger and Instagram labels
+           are created in Google Ads first, then pasted here (see drafts/google-ads-rebuild-dec.md). */
+        var SEND_TO = {
+          whatsapp: 'AW-18537296284/SX1UCMbuxaodEJzjoodF',
+          messenger: 'AW-18537296284/XGk6CIaOr8MdEJzjoodF',
+          instagram: 'AW-18537296284/6B2MCImOr8MdEJzjoodF'
+        };
         var lastHref = '';
         var lastAt = 0;
 
-        function conversionPayload(extra) {
+        function conversionPayload(channel, extra) {
           var payload = {
-            send_to: SEND_TO,
+            send_to: SEND_TO[channel],
             transport_type: 'beacon',
             lead_source: window.DUNIS_LEAD_SOURCE || 'W'
           };
@@ -32,17 +38,19 @@
           return payload;
         }
 
-        function whatsappHref(anchor) {
+        function chatLink(anchor) {
           var url;
           try {
             url = new URL(anchor.href, window.location.href);
           } catch (err) {
-            return '';
+            return null;
           }
-          if (url.protocol === 'whatsapp:') return url.href;
+          if (url.protocol === 'whatsapp:') return { channel: 'whatsapp', href: url.href };
           var host = url.hostname.toLowerCase().replace(/^www\./, '');
-          if (host === 'wa.me' || host === 'api.whatsapp.com') return url.href;
-          return '';
+          if (host === 'wa.me' || host === 'api.whatsapp.com') return { channel: 'whatsapp', href: url.href };
+          if (host === 'm.me') return { channel: 'messenger', href: url.href };
+          if (host === 'ig.me') return { channel: 'instagram', href: url.href };
+          return null;
         }
 
         function opensNewTab(anchor, event) {
@@ -57,8 +65,9 @@
           var anchor = node && node.closest ? node.closest('a[href]') : null;
           if (!anchor) return;
 
-          var href = whatsappHref(anchor);
-          if (!href) return;
+          var link = chatLink(anchor);
+          if (!link || SEND_TO[link.channel].indexOf('_TBD') !== -1) return;
+          var href = link.href;
 
           var newTab = event.type === 'auxclick' || opensNewTab(anchor, event);
           var now = Date.now();
@@ -80,14 +89,14 @@
 
           if (newTab) {
             try {
-              window.gtag('event', 'conversion', conversionPayload());
+              window.gtag('event', 'conversion', conversionPayload(link.channel));
             } catch (err) {}
             return;
           }
 
           event.preventDefault();
           try {
-            window.gtag('event', 'conversion', conversionPayload({ event_callback: go }));
+            window.gtag('event', 'conversion', conversionPayload(link.channel, { event_callback: go }));
           } catch (err) {
             go();
             return;
@@ -187,8 +196,11 @@ nav.desktop a:hover{opacity:1;text-decoration:underline;text-underline-offset:4p
 .btn-messenger{background:var(--ms);color:#fff}
 .btn-messenger:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 .btn-messenger svg{width:20px;height:20px;flex-shrink:0}
+.btn-instagram{background:#C13584;color:#fff}
+.btn-instagram:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.btn-instagram svg{width:20px;height:20px;flex-shrink:0}
 .wa-note{margin:10px 0 0;font-size:13px;font-weight:450;color:var(--muted)}
-body>footer a.btn-messenger{color:#fff;text-decoration:none;margin-top:10px}
+body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decoration:none;margin-top:10px}
 .header-wa{display:none}
 .kicker{margin:0 0 10px;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
 
@@ -400,7 +412,7 @@ body>footer li a{display:inline-block;padding:12px 0}
 }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Roatan Dunis Tours","description":"Family-run private Roatan tours for any group size, from couples to big family reunions, or the whole wedding party, with Dunis, a local driver and guide for 21 years. Pickup at the cruise port or the airport.","url":"https://roatandunistours.com","telephone":"+50497754724","email":"roatandunistours@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Roatán","addressRegion":"Bay Islands","addressCountry":"HN"}}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Roatan Dunis Tours","description":"Family-run private Roatan tours for any group size, from couples to big family reunions, or the whole wedding party, with Dunis, a local driver and guide for 21 years. Pickup at the cruise port or the airport.","url":"https://roatandunistours.com","telephone":"+50497754724","email":"roatandunistours@gmail.com","sameAs":["https://www.facebook.com/DunisTours","https://www.instagram.com/roatandunistours/"],"address":{"@type":"PostalAddress","addressLocality":"Roatán","addressRegion":"Bay Islands","addressCountry":"HN"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -471,6 +483,7 @@ body>footer li a{display:inline-block;padding:12px 0}
         Say hi on WhatsApp
       </a>
       <a class="btn btn-messenger" id="private-ms" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
+      <a class="btn btn-instagram" id="private-ig" href="https://ig.me/m/roatandunistours" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg> Say hi on Instagram</a>
     </div>
   </div>
 </section>
@@ -894,8 +907,9 @@ body>footer li a{display:inline-block;padding:12px 0}
       <a class="btn btn-gold" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20a%20private%20tour.">WhatsApp in English</a>
       <a class="btn btn-deep" href="https://wa.me/50496880728?text=%C2%A1Hola%21%20Me%20interesa%20un%20tour%20privado.">WhatsApp en español</a>
       <a class="btn btn-messenger" id="ms-btn" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
+      <a class="btn btn-instagram" id="cta-ig" href="https://ig.me/m/roatandunistours" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg> Say hi on Instagram</a>
     </div>
-    <p class="wa-note">No WhatsApp? Message us on Facebook Messenger instead.</p>
+    <p class="wa-note">No WhatsApp? Message us on Facebook Messenger or Instagram instead.</p>
   </div>
 </section>
 
@@ -904,6 +918,10 @@ body>footer li a{display:inline-block;padding:12px 0}
     <div>
       <p class="foot-brand">Roatán Dunis Tours</p>
       <p>Family-run private Roatán tours for any group size, with Dunis, a local driver and guide for 21 years.</p>
+      <ul class="foot-social">
+        <li><a href="https://www.facebook.com/DunisTours" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/roatandunistours/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
     </div>
     <div>
       <p><strong>English</strong></p>
@@ -912,6 +930,7 @@ body>footer li a{display:inline-block;padding:12px 0}
         <li><a href="mailto:roatandunistours@gmail.com">roatandunistours@gmail.com</a></li>
       </ul>
       <a class="btn btn-messenger" id="footer-ms" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
+      <a class="btn btn-instagram" id="footer-ig" href="https://ig.me/m/roatandunistours" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg> Say hi on Instagram</a>
     </div>
     <div>
       <p><strong>Español</strong></p>
