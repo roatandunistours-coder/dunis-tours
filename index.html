@@ -343,6 +343,25 @@ body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decorati
 .cta h2{font-size:clamp(2rem, 6vw, 3.2rem);margin-bottom:10px}
 .cta p{margin:0 auto 20px;max-width:32rem}
 .cta-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pay-panel{margin:28px auto 0;max-width:38rem;background:var(--aqua);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;text-align:center}
+.pay-panel h3{font-size:1.5rem;margin-bottom:8px}
+.cta .pay-panel p{margin:0 auto 12px;max-width:28rem;color:var(--muted);font-size:15px}
+.cta .pay-panel p.pay-lead{color:var(--ink);font-weight:650;font-size:16px}
+.cta .pay-panel p.pay-label{margin:14px auto 8px;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.pay-methods{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pay-methods li{display:flex;align-items:center;justify-content:center;min-height:64px;padding:14px 10px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.pay-methods img{height:auto}
+.pay-methods .pay-venmo{width:78px}
+.pay-methods .pay-paypal{width:68px}
+.pay-methods .pay-zelle{font-weight:750;font-size:1.1rem;color:var(--ink)}
+.cta .pay-panel p.pay-fine{margin:4px auto 0;font-size:13.5px}
+@media (min-width:600px){
+  .pay-panel{padding:28px 28px}
+  .pay-methods{gap:12px}
+  .pay-methods li{min-height:80px;padding:22px 28px}
+  .pay-methods .pay-venmo{width:112px}
+  .pay-methods .pay-paypal{width:90px}
+}
 body>footer{background:var(--white);color:var(--ink);padding:40px 0 24px;border-top:1px solid var(--line)}
 body>footer a{text-decoration:underline;text-underline-offset:3px;color:var(--deep)}
 body>footer ul{list-style:none;margin:0;padding:0}
@@ -915,6 +934,19 @@ body>footer li a{display:inline-block;padding:12px 0}
       <a class="btn btn-instagram" id="cta-ig" href="https://ig.me/m/roatandunistours" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg> Say hi on Instagram</a>
     </div>
     <p class="wa-note">No WhatsApp? Message us on Facebook Messenger or Instagram instead.</p>
+    <div class="pay-panel" id="how-to-pay">
+      <h3>How to pay</h3>
+      <p class="pay-lead">A 30% deposit of the total reserves the tour.</p>
+      <p class="pay-label" id="pay-label">Pay the deposit with</p>
+      <ul class="pay-methods" aria-labelledby="pay-label">
+        <li><span class="pay-zelle">Zelle®</span></li>
+        <li><img class="pay-venmo" src="img/pay/venmo-logo-blue.svg" width="1400" height="265" alt="Venmo" loading="lazy" decoding="async"></li>
+        <li><img class="pay-paypal" src="img/pay/paypal-logo-black.svg" width="2497" height="839" alt="PayPal" loading="lazy" decoding="async"></li>
+      </ul>
+      <p>With the PayPal link you can pay by credit card too.</p>
+      <p>The balance can be paid any time. On tour day, it can be paid in cash (US dollars or lempiras), or with Zelle, Venmo or PayPal.</p>
+      <p class="pay-fine">Cruise guests: the only cancellation is when the ship does not dock (deposit refunded in full).</p>
+    </div>
   </div>
 </section>
 
