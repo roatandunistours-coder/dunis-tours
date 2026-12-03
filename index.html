@@ -343,33 +343,29 @@ body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decorati
 .cta h2{font-size:clamp(2rem, 6vw, 3.2rem);margin-bottom:10px}
 .cta p{margin:0 auto 20px;max-width:32rem}
 .cta-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.pay-panel{margin:28px auto 0;max-width:52rem;background:var(--aqua);border:1px solid var(--line);border-radius:var(--radius);padding:24px 16px;text-align:center}
+.pay-panel{margin:28px auto 0;max-width:min(52rem,100%);background:var(--aqua);border:1px solid var(--line);border-radius:var(--radius);padding:24px 12px;text-align:center}
 .pay-panel h3{font-size:1.5rem;margin-bottom:8px}
 .cta .pay-panel p{margin:0 auto 12px;max-width:32rem;color:var(--muted);font-size:15px}
 .cta .pay-panel p.pay-lead{color:var(--ink);font-weight:650;font-size:16px}
 .cta .pay-panel p.pay-label{margin:14px auto 8px;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
-.pay-methods{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.pay-methods li{display:flex;align-items:center;justify-content:center;min-height:64px;padding:14px 16px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.pay-methods{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:8px}
+.pay-methods li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:1 1 calc(50% - 8px);min-width:0;box-sizing:border-box;padding:16px 8px 12px;background:var(--white);border:1px solid var(--line);border-radius:16px}
 .pay-methods img{height:auto}
 .pay-methods .pay-venmo{width:78px}
 .pay-methods .pay-paypal{width:110px}
 .pay-methods .pay-zelle{font-weight:750;font-size:1.1rem;color:var(--ink)}
-.pay-methods .pay-wise-item{flex:1 1 226px;max-width:280px;padding:36px 36px}
-.pay-methods .pay-wise-wrap{width:154px;height:36px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.pay-methods .pay-wise{width:154px;height:154px;flex:0 0 auto;max-width:none}
+.pay-methods .pay-wise-wrap{width:min(154px,100%);aspect-ratio:154/36;height:auto;min-height:35px;margin-top:4px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pay-methods .pay-wise{width:100%;height:auto;aspect-ratio:1/1;max-width:none;flex:0 0 auto}
+.pay-tag{display:block;margin-top:auto;padding-top:12px;font-size:12px;font-weight:650;line-height:1.25;color:var(--muted);text-align:center}
+.pay-methods .pay-wise-item .pay-tag{padding-top:24px}
 .cta .pay-panel p.pay-fine{margin:4px auto 0;font-size:13.5px}
 @media (min-width:600px){
   .pay-panel{padding:28px 28px}
   .pay-methods{gap:12px}
-  .pay-methods li{min-height:80px;padding:22px 24px}
+  .pay-methods li{flex:1 1 0;padding:20px 16px 14px}
   .pay-methods .pay-venmo{width:112px}
-  .pay-methods .pay-paypal{width:140px}
-  .pay-methods .pay-wise-item{padding:36px 36px}
-}
-@media (min-width:800px){
-  .pay-methods{flex-wrap:nowrap;align-items:stretch}
-  .pay-methods li{flex:1 1 0}
-  .pay-methods .pay-wise-item{flex:1.2 1 0;max-width:none}
+  .pay-methods .pay-paypal{width:130px}
+  .pay-tag{font-size:13px;padding-top:14px}
 }
 body>footer{background:var(--white);color:var(--ink);padding:40px 0 24px;border-top:1px solid var(--line)}
 body>footer a{text-decoration:underline;text-underline-offset:3px;color:var(--deep)}
@@ -948,13 +944,23 @@ body>footer li a{display:inline-block;padding:12px 0}
       <p class="pay-lead">A 30% deposit of the total reserves the tour.</p>
       <p class="pay-label" id="pay-label">Pay the deposit with</p>
       <ul class="pay-methods" aria-labelledby="pay-label">
-        <li><span class="pay-zelle">Zelle®</span></li>
-        <li><img class="pay-venmo" src="img/pay/venmo-logo-blue.svg" width="1400" height="265" alt="Venmo" loading="lazy" decoding="async"></li>
-        <li><img class="pay-paypal" src="img/pay/paypal-logo-color.svg" width="1686" height="409" alt="PayPal" loading="lazy" decoding="async"></li>
+        <li>
+          <span class="pay-zelle">Zelle®</span>
+          <span class="pay-tag">No fees</span>
+        </li>
+        <li>
+          <img class="pay-venmo" src="img/pay/venmo-logo-blue.svg" width="1400" height="265" alt="Venmo" loading="lazy" decoding="async">
+          <span class="pay-tag">No fees</span>
+        </li>
+        <li>
+          <img class="pay-paypal" src="img/pay/paypal-logo-color.svg" width="1686" height="409" alt="PayPal" loading="lazy" decoding="async">
+          <span class="pay-tag">Pay by card</span>
+        </li>
         <li class="pay-wise-item">
           <span class="pay-wise-wrap">
             <img class="pay-wise" src="img/pay/wise-logo-bright-green.svg" width="500" height="500" alt="Wise" loading="lazy" decoding="async">
           </span>
+          <span class="pay-tag">Low fees, great from Canada</span>
         </li>
       </ul>
       <p>Wise is for the deposit only. Message us and we'll send the details.</p>
