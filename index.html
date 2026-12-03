@@ -343,29 +343,28 @@ body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decorati
 .cta h2{font-size:clamp(2rem, 6vw, 3.2rem);margin-bottom:10px}
 .cta p{margin:0 auto 20px;max-width:32rem}
 .cta-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.pay-panel{margin:28px auto 0;max-width:min(52rem,100%);background:var(--aqua);border:1px solid var(--line);border-radius:var(--radius);padding:24px 12px;text-align:center}
+.pay-panel{margin:28px auto 0;max-width:min(58rem,100%);background:var(--aqua);border:1px solid var(--line);border-radius:var(--radius);padding:24px 12px;text-align:center}
 .pay-panel h3{font-size:1.5rem;margin-bottom:8px}
 .cta .pay-panel p{margin:0 auto 12px;max-width:32rem;color:var(--muted);font-size:15px}
 .cta .pay-panel p.pay-lead{color:var(--ink);font-weight:650;font-size:16px}
 .cta .pay-panel p.pay-label{margin:14px auto 8px;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
 .pay-methods{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:8px}
-.pay-methods li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:1 1 calc(50% - 8px);min-width:0;box-sizing:border-box;padding:16px 8px 12px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.pay-methods li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:1 1 calc(50% - 8px);min-width:0;box-sizing:border-box;padding:14px 4px 10px;background:var(--white);border:1px solid var(--line);border-radius:16px}
 .pay-methods img{height:auto}
-.pay-methods .pay-venmo{width:78px}
-.pay-methods .pay-paypal{width:110px}
-.pay-methods .pay-zelle{font-weight:750;font-size:1.1rem;color:var(--ink)}
-.pay-methods .pay-wise-wrap{width:min(154px,100%);aspect-ratio:154/36;height:auto;min-height:35px;margin-top:4px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pay-methods .pay-venmo,.pay-methods .pay-paypal{width:auto;height:auto;max-width:100%;max-height:35px}
+.pay-methods .pay-zelle{font-family:Nunito,Outfit,sans-serif;font-weight:800;font-size:1.85rem;letter-spacing:-0.04em;line-height:1;color:var(--ink)}
+.pay-methods .pay-wise-wrap{width:min(154px,100%);aspect-ratio:154/36;height:auto;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .pay-methods .pay-wise{width:100%;height:auto;aspect-ratio:1/1;max-width:none;flex:0 0 auto}
-.pay-tag{display:block;margin-top:auto;padding-top:12px;font-size:12px;font-weight:650;line-height:1.25;color:var(--muted);text-align:center}
-.pay-methods .pay-wise-item .pay-tag{padding-top:24px}
+.pay-tag{display:block;margin-top:14px;font-size:12px;font-weight:650;line-height:1.25;color:var(--muted);text-align:center}
+.pay-methods .pay-wise-item .pay-tag{margin-top:32px}
 .cta .pay-panel p.pay-fine{margin:4px auto 0;font-size:13.5px}
 @media (min-width:600px){
-  .pay-panel{padding:28px 28px}
+  .pay-panel{padding:24px 24px}
   .pay-methods{gap:12px}
-  .pay-methods li{flex:1 1 0;padding:20px 16px 14px}
-  .pay-methods .pay-venmo{width:112px}
-  .pay-methods .pay-paypal{width:130px}
-  .pay-tag{font-size:13px;padding-top:14px}
+  .pay-methods li{flex:1 1 0;padding:16px 12px 12px}
+  .pay-methods .pay-zelle{font-size:2.15rem}
+  .pay-tag{font-size:13px;margin-top:16px}
+  .pay-methods .pay-wise-item .pay-tag{margin-top:36px}
 }
 body>footer{background:var(--white);color:var(--ink);padding:40px 0 24px;border-top:1px solid var(--line)}
 body>footer a{text-decoration:underline;text-underline-offset:3px;color:var(--deep)}
@@ -964,7 +963,6 @@ body>footer li a{display:inline-block;padding:12px 0}
         </li>
       </ul>
       <p>Wise is for the deposit only. Message us and we'll send the details.</p>
-      <p>With the PayPal link you can pay by credit card too.</p>
       <p>The balance can be paid any time. On tour day, it can be paid in cash (US dollars or lempiras), or with Zelle, Venmo or PayPal.</p>
       <p class="pay-fine">Cruise guests: the only cancellation is when the ship does not dock (deposit refunded in full).</p>
     </div>
