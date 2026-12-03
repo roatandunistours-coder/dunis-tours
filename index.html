@@ -343,24 +343,33 @@ body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decorati
 .cta h2{font-size:clamp(2rem, 6vw, 3.2rem);margin-bottom:10px}
 .cta p{margin:0 auto 20px;max-width:32rem}
 .cta-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.pay-panel{margin:28px auto 0;max-width:38rem;background:var(--aqua);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;text-align:center}
+.pay-panel{margin:28px auto 0;max-width:52rem;background:var(--aqua);border:1px solid var(--line);border-radius:var(--radius);padding:24px 16px;text-align:center}
 .pay-panel h3{font-size:1.5rem;margin-bottom:8px}
-.cta .pay-panel p{margin:0 auto 12px;max-width:28rem;color:var(--muted);font-size:15px}
+.cta .pay-panel p{margin:0 auto 12px;max-width:32rem;color:var(--muted);font-size:15px}
 .cta .pay-panel p.pay-lead{color:var(--ink);font-weight:650;font-size:16px}
 .cta .pay-panel p.pay-label{margin:14px auto 8px;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
-.pay-methods{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pay-methods li{display:flex;align-items:center;justify-content:center;min-height:64px;padding:14px 10px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.pay-methods{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pay-methods li{display:flex;align-items:center;justify-content:center;min-height:64px;padding:14px 16px;background:var(--white);border:1px solid var(--line);border-radius:16px}
 .pay-methods img{height:auto}
 .pay-methods .pay-venmo{width:78px}
-.pay-methods .pay-paypal{width:68px}
+.pay-methods .pay-paypal{width:110px}
 .pay-methods .pay-zelle{font-weight:750;font-size:1.1rem;color:var(--ink)}
+.pay-methods .pay-wise-item{flex:1 1 226px;max-width:280px;padding:36px 36px}
+.pay-methods .pay-wise-wrap{width:154px;height:36px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pay-methods .pay-wise{width:154px;height:154px;flex:0 0 auto;max-width:none}
 .cta .pay-panel p.pay-fine{margin:4px auto 0;font-size:13.5px}
 @media (min-width:600px){
   .pay-panel{padding:28px 28px}
   .pay-methods{gap:12px}
-  .pay-methods li{min-height:80px;padding:22px 28px}
+  .pay-methods li{min-height:80px;padding:22px 24px}
   .pay-methods .pay-venmo{width:112px}
-  .pay-methods .pay-paypal{width:90px}
+  .pay-methods .pay-paypal{width:140px}
+  .pay-methods .pay-wise-item{padding:36px 36px}
+}
+@media (min-width:800px){
+  .pay-methods{flex-wrap:nowrap;align-items:stretch}
+  .pay-methods li{flex:1 1 0}
+  .pay-methods .pay-wise-item{flex:1.2 1 0;max-width:none}
 }
 body>footer{background:var(--white);color:var(--ink);padding:40px 0 24px;border-top:1px solid var(--line)}
 body>footer a{text-decoration:underline;text-underline-offset:3px;color:var(--deep)}
@@ -941,8 +950,14 @@ body>footer li a{display:inline-block;padding:12px 0}
       <ul class="pay-methods" aria-labelledby="pay-label">
         <li><span class="pay-zelle">Zelle®</span></li>
         <li><img class="pay-venmo" src="img/pay/venmo-logo-blue.svg" width="1400" height="265" alt="Venmo" loading="lazy" decoding="async"></li>
-        <li><img class="pay-paypal" src="img/pay/paypal-logo-black.svg" width="2497" height="839" alt="PayPal" loading="lazy" decoding="async"></li>
+        <li><img class="pay-paypal" src="img/pay/paypal-logo-color.svg" width="1686" height="409" alt="PayPal" loading="lazy" decoding="async"></li>
+        <li class="pay-wise-item">
+          <span class="pay-wise-wrap">
+            <img class="pay-wise" src="img/pay/wise-logo-bright-green.svg" width="500" height="500" alt="Wise" loading="lazy" decoding="async">
+          </span>
+        </li>
       </ul>
+      <p>Wise is for the deposit only. Message us and we'll send the details.</p>
       <p>With the PayPal link you can pay by credit card too.</p>
       <p>The balance can be paid any time. On tour day, it can be paid in cash (US dollars or lempiras), or with Zelle, Venmo or PayPal.</p>
       <p class="pay-fine">Cruise guests: the only cancellation is when the ship does not dock (deposit refunded in full).</p>
