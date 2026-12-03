@@ -349,15 +349,17 @@ body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decorati
 .cta .pay-panel p.pay-lead{color:var(--ink);font-weight:650;font-size:16px}
 .cta .pay-panel p.pay-label{margin:14px auto 8px;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
 .pay-methods{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:8px}
-.pay-methods li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:1 1 calc(50% - 8px);min-width:0;box-sizing:border-box;padding:14px 4px 10px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.pay-methods li{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 1 calc(50% - 8px);min-width:0;box-sizing:border-box;padding:14px 4px 10px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.pay-methods .pay-mark{display:flex;align-items:center;justify-content:center;width:100%;min-height:36px;flex:0 0 auto}
 .pay-methods img{height:auto}
 .pay-methods .pay-venmo,.pay-methods .pay-paypal{width:auto;height:auto;max-width:100%;max-height:35px}
 .pay-methods .pay-zelle{font-family:Nunito,Outfit,sans-serif;font-weight:800;font-size:1.85rem;letter-spacing:-0.04em;line-height:1;color:var(--ink)}
 .pay-methods .pay-wise-wrap{width:min(154px,100%);aspect-ratio:154/36;height:auto;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .pay-methods .pay-wise{width:100%;height:auto;aspect-ratio:1/1;max-width:none;flex:0 0 auto}
-.pay-tag{display:block;margin-top:14px;font-size:12px;font-weight:650;line-height:1.25;color:var(--muted);text-align:center}
+.pay-tag{display:block;margin-top:14px;flex:0 0 auto;font-size:12px;font-weight:650;line-height:1.25;color:var(--muted);text-align:center}
 .pay-methods .pay-wise-item .pay-tag{margin-top:32px}
-.cta .pay-panel p.pay-fine{margin:4px auto 0;font-size:13.5px}
+.cta .pay-panel p.pay-note{font-style:italic}
+.cta .pay-panel p.pay-fine{margin:4px auto 0;font-size:13px;font-style:italic}
 @media (min-width:600px){
   .pay-panel{padding:24px 24px}
   .pay-methods{gap:12px}
@@ -944,26 +946,28 @@ body>footer li a{display:inline-block;padding:12px 0}
       <p class="pay-label" id="pay-label">Pay the deposit with</p>
       <ul class="pay-methods" aria-labelledby="pay-label">
         <li>
-          <span class="pay-zelle">Zelle®</span>
+          <span class="pay-mark"><span class="pay-zelle">Zelle®</span></span>
           <span class="pay-tag">No fees</span>
         </li>
         <li>
-          <img class="pay-venmo" src="img/pay/venmo-logo-blue.svg" width="1400" height="265" alt="Venmo" loading="lazy" decoding="async">
+          <span class="pay-mark"><img class="pay-venmo" src="img/pay/venmo-logo-blue.svg" width="1400" height="265" alt="Venmo" loading="lazy" decoding="async"></span>
           <span class="pay-tag">No fees</span>
         </li>
         <li>
-          <img class="pay-paypal" src="img/pay/paypal-logo-color.svg" width="1686" height="409" alt="PayPal" loading="lazy" decoding="async">
+          <span class="pay-mark"><img class="pay-paypal" src="img/pay/paypal-logo-color.svg" width="1686" height="409" alt="PayPal" loading="lazy" decoding="async"></span>
           <span class="pay-tag">Pay by card</span>
         </li>
         <li class="pay-wise-item">
-          <span class="pay-wise-wrap">
-            <img class="pay-wise" src="img/pay/wise-logo-bright-green.svg" width="500" height="500" alt="Wise" loading="lazy" decoding="async">
+          <span class="pay-mark">
+            <span class="pay-wise-wrap">
+              <img class="pay-wise" src="img/pay/wise-logo-bright-green.svg" width="500" height="500" alt="Wise" loading="lazy" decoding="async">
+            </span>
           </span>
-          <span class="pay-tag">Low fees, great from Canada</span>
+          <span class="pay-tag">Low fees, great from Canada*</span>
         </li>
       </ul>
-      <p>Wise is for the deposit only. Message us and we'll send the details.</p>
-      <p>The balance can be paid any time. On tour day, it can be paid in cash (US dollars or lempiras), or with Zelle, Venmo or PayPal.</p>
+      <p class="pay-note">*Wise is for the deposit only. Message us and we'll send the details.</p>
+      <p class="pay-fine">The balance can be paid any time. On tour day, it can be paid in cash (US dollars or lempiras), or with Zelle, Venmo or PayPal.</p>
       <p class="pay-fine">Cruise guests: the only cancellation is when the ship does not dock (deposit refunded in full).</p>
     </div>
   </div>
