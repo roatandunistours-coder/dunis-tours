@@ -11,6 +11,23 @@
       gtag('js', new Date());
       gtag('config', 'AW-18537296284');
     </script>
+    <!-- Meta Pixel Code -->
+    <script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1472104990939118');
+fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1472104990939118&ev=PageView&noscript=1"
+/></noscript>
+    <!-- End Meta Pixel Code -->
     <script src="/assets/lead-source.js"></script>
     <script>
       (function () {
@@ -36,6 +53,13 @@
             }
           }
           return payload;
+        }
+
+        function trackMetaContact(channel) {
+          if (typeof window.fbq !== 'function') return;
+          try {
+            window.fbq('track', 'Contact', { content_name: channel });
+          } catch (err) {}
         }
 
         function chatLink(anchor) {
@@ -91,6 +115,7 @@
             try {
               window.gtag('event', 'conversion', conversionPayload(link.channel));
             } catch (err) {}
+            trackMetaContact(link.channel);
             return;
           }
 
@@ -98,9 +123,11 @@
           try {
             window.gtag('event', 'conversion', conversionPayload(link.channel, { event_callback: go }));
           } catch (err) {
+            trackMetaContact(link.channel);
             go();
             return;
           }
+          trackMetaContact(link.channel);
           window.setTimeout(go, 1000);
         }
 
