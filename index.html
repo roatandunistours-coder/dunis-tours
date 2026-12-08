@@ -286,6 +286,8 @@ body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decorati
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;font-style:normal}
 .card .btn{margin-top:auto;width:100%}
 .feature-quote{background:var(--white);border-radius:28px;padding:24px 22px;border-left:4px solid var(--lagoon);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;align-self:stretch}
+.top-beach{text-align:center;margin:22px auto 0;max-width:42rem;color:var(--muted)}
+.top-beach a{color:var(--deep);font-weight:700}
 .feature-quote p{margin:0;font-style:italic;font-size:1.15rem}
 .feature-quote footer{margin-top:12px;font-size:13px;font-weight:700;color:var(--muted);font-style:normal}
 
@@ -435,7 +437,7 @@ body>footer li a{display:inline-block;padding:12px 0}
   .hero-photo img{object-position:58% 42%}
   .include-grid{grid-template-columns:1fr 1fr 1fr}
   .feature-block{grid-template-columns:1fr 1fr;max-width:920px}
-  .feature-quote{grid-column:1 / -1}
+  .feature-quote{grid-column:auto}
   .groups-split{grid-template-columns:1.3fr .8fr;gap:36px}
   .groups-photo img{aspect-ratio:4/5;min-height:360px}
   .gallery-band{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;gap:14px}
@@ -456,8 +458,10 @@ body>footer li a{display:inline-block;padding:12px 0}
 @media (min-width:1100px){
   .logo-mark{width:60px;height:60px}
   .include-grid{grid-template-columns:repeat(5,1fr)}
-  .feature-block{grid-template-columns:1fr 1fr .9fr;max-width:1100px}
-  .feature-quote{grid-column:auto}
+  .feature-block{grid-template-columns:1fr 1fr 1fr;max-width:1100px}
+  .card .rate{padding:8px 3px}
+  .card .rate span{font-size:10.5px}
+  .feature-quote{grid-column:1 / -1}
   .gallery-band{grid-template-columns:repeat(6,1fr)}
   .gallery-band img{height:220px}
 }
@@ -548,7 +552,7 @@ body>footer li a{display:inline-block;padding:12px 0}
       <li><strong>Island sightseeing</strong><span>A private drive around the island with Dunis as your guide.</span></li>
       <li><strong>Chocolate Factory</strong><span>A stop at the chocolate factory.</span></li>
       <li><strong>Rum Company</strong><span>A stop at the rum company.</span></li>
-      <li><strong>A free beach</strong><span>West side tours include free time at West Bay Beach, or, if you'd rather, West End village for its smaller, quieter beaches, bars and a little shopping. Snorkel & Beach and Sloths & Snorkel always use West Bay Beach, right where you snorkel.</span></li>
+      <li><strong>A free beach</strong><span>West side tours include free time at West Bay Beach, or, if you'd rather, West End village for its smaller, quieter beaches, bars and a little shopping. Beach & Snorkel and Sloths & Snorkel always use West Bay Beach, right where you snorkel.</span></li>
     </ul>
     <p class="include-note">Little French Key and East End have their own stops instead.</p>
   </div>
@@ -556,8 +560,8 @@ body>footer li a{display:inline-block;padding:12px 0}
 
 <section class="featured" aria-labelledby="featured-title">
   <div class="wrap">
-    <h2 id="featured-title">Our Most Popular Tours</h2>
-    <p class="intro">Both are private tours with the same island stops. Most tours run 4 to 6 hours, or as long as your ship allows. The price is per person.</p>
+    <h2 id="featured-title">Our Top Tours</h2>
+    <p class="intro">All three are private tours with the same island stops. Most tours run 4 to 6 hours, or as long as your ship allows. The price is per person.</p>
     <div class="feature-block">
       <article class="card">
         <figure class="card-photo">
@@ -582,10 +586,30 @@ body>footer li a{display:inline-block;padding:12px 0}
       </article>
       <article class="card">
         <figure class="card-photo">
+          <img src="img/groups/tour-bridge.webp" width="900" height="1200" alt="A hanging bridge on the zipline course in Roatan">
+        </figure>
+        <div class="card-body">
+          <h3>Sloths & Zipline</h3>
+          <p>Meet sloths and monkeys, then zip through the jungle canopy, plus island sightseeing, the Chocolate Factory, the Rum Company, and a free beach you pick.</p>
+          <div class="rate-block">
+            <div class="rates">
+              <div class="rate"><strong>$95</strong><span>2 people</span></div>
+              <div class="rate"><strong>$75</strong><span>3 people</span></div>
+              <div class="rate main"><strong>$70</strong><span>4–7 people</span></div>
+              <div class="rate"><strong>$60</strong><span>8–14 people</span></div>
+              <div class="rate"><strong>$55</strong><span>15 or more</span></div>
+            </div>
+            <p class="rate-label">*Price per person</p>
+          </div>
+          <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%2C%20I%27d%20like%20to%20reserve%20the%20Sloths%20%26%20Zipline%20tour.">Reserve with a 30% deposit of the total</a>
+        </div>
+      </article>
+      <article class="card">
+        <figure class="card-photo">
           <img src="img/groups/gallery-flags-boat.webp" width="900" height="1200" alt="Guests on a decorated tour boat in Roatan">
         </figure>
         <div class="card-body">
-          <h3>Snorkel & Beach</h3>
+          <h3>Beach & Snorkel</h3>
           <p>A boat snorkel on the reef off West Bay Beach, the island's best snorkeling, gear included, plus island sightseeing, the Chocolate Factory, the Rum Company, and free time at West Bay Beach.</p>
           <div class="rate-block">
             <div class="rates">
@@ -597,7 +621,7 @@ body>footer li a{display:inline-block;padding:12px 0}
             </div>
             <p class="rate-label">*Price per person</p>
           </div>
-          <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%2C%20I%27d%20like%20to%20reserve%20the%20Snorkel%20%26%20Beach%20tour.">Reserve with a 30% deposit of the total</a>
+          <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%2C%20I%27d%20like%20to%20reserve%20the%20Beach%20%26%20Snorkel%20tour.">Reserve with a 30% deposit of the total</a>
         </div>
       </article>
       <aside class="feature-quote">
@@ -605,6 +629,7 @@ body>footer li a{display:inline-block;padding:12px 0}
         <footer>Tanya R, Miami</footer>
       </aside>
     </div>
+    <p class="top-beach">All three include a free beach. Want to relax in style? Add a beach club option: Beach Lounge at West Bay Beach, or VIP Pool & Beach with a pool and service to your spot. <a href="#beaches">See the beach options</a></p>
   </div>
 </section>
 
@@ -791,10 +816,10 @@ body>footer li a{display:inline-block;padding:12px 0}
           <span class="btn btn-reserve">Reserve</span>
         </div>
       </a>
-      <a class="tour-row" href="https://wa.me/50497754724?text=Hi%2C%20I%27d%20like%20to%20reserve%20the%20Snorkel%20%26%20Beach%20tour.">
+      <a class="tour-row" href="https://wa.me/50497754724?text=Hi%2C%20I%27d%20like%20to%20reserve%20the%20Beach%20%26%20Snorkel%20tour.">
         <figure class="thumb"><img src="img/groups/beach-westbay.webp" width="1400" height="788" loading="lazy" alt="Turquoise water and shoreline at West Bay Beach on Roatan"></figure>
         <div>
-          <h3>Snorkel & Beach</h3>
+          <h3>Beach & Snorkel</h3>
           <p class="blurb">A boat snorkel on the reef off West Bay Beach, gear included, plus the island stops and free time at West Bay Beach.</p>
         </div>
         <div class="rate-block">
@@ -836,7 +861,7 @@ body>footer li a{display:inline-block;padding:12px 0}
   </figure>
   <div class="wrap">
     <h2 id="beach-title">Your included beach time</h2>
-    <p class="intro">West side tours include free time at one of two places: West Bay Beach or West End village. Snorkel & Beach and Sloths & Snorkel always use West Bay Beach. Little French Key stays at the key, and the East End tour stays on the east side of the island. Food and drinks are served to your spot, and the price does not include lunch, drinks or tips.</p>
+    <p class="intro">West side tours include free time at one of two places: West Bay Beach or West End village. Beach & Snorkel and Sloths & Snorkel always use West Bay Beach. Little French Key stays at the key, and the East End tour stays on the east side of the island. Food and drinks are served to your spot, and the price does not include lunch, drinks or tips.</p>
     <ul class="beach-list">
       <li>
         <div>
@@ -848,7 +873,7 @@ body>footer li a{display:inline-block;padding:12px 0}
       <li>
         <div>
           <strong>West End village</strong>
-          <span class="desc">Smaller, quieter beaches like Half Moon Bay, plus bars and a little shopping. Not available with Little French Key, Snorkel & Beach or Sloths & Snorkel.</span>
+          <span class="desc">Smaller, quieter beaches like Half Moon Bay, plus bars and a little shopping. Not available with Little French Key, Beach & Snorkel or Sloths & Snorkel.</span>
         </div>
         <span class="tag">Included</span>
       </li>
