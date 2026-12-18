@@ -114,6 +114,15 @@ src="https://www.facebook.com/tr?id=1472104990939118&ev=PageView&noscript=1"
             } catch (err) {}
           }
 
+          if (link.channel === 'messenger') {
+            try {
+              window.gtag('event', 'messenger_click', {
+                send_to: 'G-0JLCFTMN7N',
+                link_url: href
+              });
+            } catch (err) {}
+          }
+
           var done = false;
           function go() {
             if (done) return;
@@ -232,7 +241,7 @@ nav.desktop a:hover{opacity:1;text-decoration:underline;text-underline-offset:4p
 .btn svg{width:18px;height:18px;flex:0 0 auto}
 .btn-messenger{background:var(--ms);color:#fff}
 .btn-messenger:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
-.btn-messenger svg{width:20px;height:20px;flex-shrink:0}
+.btn-messenger svg{width:18px;height:18px;flex-shrink:0}
 .btn-instagram{background:#C13584;color:#fff}
 .btn-instagram:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 .btn-instagram svg{width:20px;height:20px;flex-shrink:0}
@@ -295,6 +304,8 @@ body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decorati
 .tour-row:hover .btn-reserve{filter:brightness(1.12)}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;font-style:normal}
 .card .btn{margin-top:auto;width:100%}
+.card-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.card .card-actions .btn{margin-top:0;width:100%}
 .feature-quote{background:var(--white);border-radius:28px;padding:24px 22px;border-left:4px solid var(--lagoon);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;align-self:stretch}
 .top-beach{text-align:center;margin:22px auto 0;max-width:42rem;color:var(--muted)}
 .top-beach a{color:var(--deep);font-weight:700}
@@ -548,11 +559,11 @@ body>footer li a{display:inline-block;padding:12px 0}
     <p class="group-line">Your group only. A car for couples, vans for families, and a bus for the really big groups.</p>
     <div class="hero-actions">
       <a class="btn btn-gold" href="#tours">See the tours</a>
+      <a class="btn btn-messenger" id="private-ms" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
       <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20a%20private%20tour.%20Our%20date%2Fship%20is%20___%20and%20we%20have%20___%20people.">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.84c0 1.74.46 3.44 1.34 4.94L2 22l5.37-1.4a10 10 0 0 0 4.67 1.18h.01c5.46 0 9.89-4.4 9.89-9.84C21.94 6.4 17.5 2 12.04 2zm5.76 14.15c-.24.68-1.4 1.25-1.93 1.33-.49.07-1.11.1-1.79-.11-.41-.13-.94-.31-1.62-.6-2.85-1.23-4.7-4.1-4.84-4.29-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35h.54c.17 0 .41-.07.64.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.16-.3.37-.42.5-.14.14-.28.29-.12.56.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.6-.07.16-.19.7-.82.89-1.1.19-.28.37-.23.63-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
         Say hi on WhatsApp
       </a>
-      <a class="btn btn-messenger" id="private-ms" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
       <a class="btn btn-instagram" id="private-ig" href="https://ig.me/m/roatandunistours" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg> Say hi on Instagram</a>
     </div>
   </div>
@@ -596,7 +607,10 @@ body>footer li a{display:inline-block;padding:12px 0}
             </div>
             <p class="rate-label">*Price per person</p>
           </div>
-          <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%2C%20I%27d%20like%20to%20reserve%20the%20Sloths%20%26%20Monkeys%20tour.">Reserve with a 30% deposit of the total</a>
+          <div class="card-actions">
+            <a class="btn btn-messenger" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
+            <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%2C%20I%27d%20like%20to%20reserve%20the%20Sloths%20%26%20Monkeys%20tour.">Reserve with a 30% deposit of the total</a>
+          </div>
         </div>
       </article>
       <article class="card">
@@ -616,7 +630,10 @@ body>footer li a{display:inline-block;padding:12px 0}
             </div>
             <p class="rate-label">*Price per person</p>
           </div>
-          <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%2C%20I%27d%20like%20to%20reserve%20the%20Sloths%20%26%20Zipline%20tour.">Reserve with a 30% deposit of the total</a>
+          <div class="card-actions">
+            <a class="btn btn-messenger" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
+            <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%2C%20I%27d%20like%20to%20reserve%20the%20Sloths%20%26%20Zipline%20tour.">Reserve with a 30% deposit of the total</a>
+          </div>
         </div>
       </article>
       <article class="card">
@@ -636,7 +653,10 @@ body>footer li a{display:inline-block;padding:12px 0}
             </div>
             <p class="rate-label">*Price per person</p>
           </div>
-          <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%2C%20I%27d%20like%20to%20reserve%20the%20Beach%20%26%20Snorkel%20tour.">Reserve with a 30% deposit of the total</a>
+          <div class="card-actions">
+            <a class="btn btn-messenger" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
+            <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%2C%20I%27d%20like%20to%20reserve%20the%20Beach%20%26%20Snorkel%20tour.">Reserve with a 30% deposit of the total</a>
+          </div>
         </div>
       </article>
       <aside class="feature-quote">
@@ -1022,9 +1042,9 @@ body>footer li a{display:inline-block;padding:12px 0}
     <h2 id="cta-title">Ready to reserve your group’s day?</h2>
     <p>Message us with your tour, your headcount, and your ship or hotel. A 30% deposit of the total reserves the tour.</p>
     <div class="cta-actions">
+      <a class="btn btn-messenger" id="ms-btn" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
       <a class="btn btn-gold" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20a%20private%20tour.%20Our%20date%2Fship%20is%20___%20and%20we%20have%20___%20people.">WhatsApp in English</a>
       <a class="btn btn-deep" href="https://wa.me/50496880728?text=%C2%A1Hola%21%20Me%20interesa%20un%20tour%20privado.">WhatsApp en español</a>
-      <a class="btn btn-messenger" id="ms-btn" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
       <a class="btn btn-instagram" id="cta-ig" href="https://ig.me/m/roatandunistours" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg> Say hi on Instagram</a>
     </div>
     <p class="wa-note">No WhatsApp? Message us on Facebook Messenger or Instagram instead.</p>
