@@ -24,6 +24,7 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'AW-18537296284');
+      gtag('config', 'G-0JLCFTMN7N');
     </script>
     <!-- Meta Pixel Code -->
     <script>
@@ -108,6 +109,13 @@ src="https://www.facebook.com/tr?id=1472104990939118&ev=PageView&noscript=1"
 
           lastHref = href;
           lastAt = now;
+
+          try {
+            window.gtag('event', 'whatsapp_click', {
+              send_to: 'G-0JLCFTMN7N',
+              link_url: href
+            });
+          } catch (err) {}
 
           var done = false;
           function go() {
