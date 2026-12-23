@@ -153,6 +153,19 @@
     return base ? base + ' ' + suffix : suffix;
   }
 
+  function isMessengerLink(url) {
+    var host = url.hostname.toLowerCase().replace(/^www\./, '');
+    return host === 'm.me';
+  }
+
+  /* Keep a tour slug on Messenger refs: W-sloths-zipline becomes G-sloths-zipline. */
+  function messengerRef(existing, leadCode) {
+    var raw = String(existing || 'W');
+    var dash = raw.indexOf('-');
+    if (dash !== -1) return leadCode + raw.slice(dash);
+    return leadCode;
+  }
+
   function tagLinks() {
     var leadCode = window.DUNIS_LEAD_SOURCE || 'W';
     var anchors = document.querySelectorAll('a[href]');
@@ -164,8 +177,13 @@
       } catch (err) {
         continue;
       }
-      if (!isBookingLink(url)) continue;
-      url.searchParams.set('text', withRef(url.searchParams.get('text'), leadCode));
+      if (isBookingLink(url)) {
+        url.searchParams.set('text', withRef(url.searchParams.get('text'), leadCode));
+        anchor.href = url.href;
+        continue;
+      }
+      if (!isMessengerLink(url)) continue;
+      url.searchParams.set('ref', messengerRef(url.searchParams.get('ref'), leadCode));
       anchor.href = url.href;
     }
   }
