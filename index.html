@@ -205,6 +205,7 @@ src="https://www.facebook.com/tr?id=1472104990939118&ev=PageView&noscript=1"
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:var(--header-h)}
 html,body{margin:0;padding:0}
 body{font-family:Outfit,ui-sans-serif,system-ui,sans-serif;background:var(--white);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
@@ -306,6 +307,9 @@ body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decorati
 .card .btn{margin-top:auto;width:100%}
 .card-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
 .card .card-actions .btn{margin-top:0;width:100%}
+.featured .card{display:flex;flex-direction:column}
+.featured .card .rate-block{margin-top:auto}
+.featured .card .card-actions{margin-top:0}
 .feature-quote{background:var(--white);border-radius:28px;padding:24px 22px;border-left:4px solid var(--lagoon);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;align-self:stretch}
 .top-beach{text-align:center;margin:22px auto 0;max-width:42rem;color:var(--muted)}
 .top-beach a{color:var(--deep);font-weight:700}
@@ -430,6 +434,10 @@ body>footer li a{display:inline-block;padding:12px 0}
 .wa-float{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(11,95,74,.35);z-index:70}
 .wa-float svg{width:28px;height:28px}
 .wa-float:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+@media (max-width:600px){
+  .top-beach,.faq{padding-right:72px}
+}
 
 @media (min-width:600px){
   .include-grid{grid-template-columns:1fr 1fr}
@@ -668,7 +676,7 @@ body>footer li a{display:inline-block;padding:12px 0}
         <footer>Shara R · TripAdvisor</footer>
       </aside>
     </div>
-    <p class="top-beach">On all three, you get time at West Bay Beach. On Sloths & Monkeys and Sloths & Zipline, we drop you off a short walk from West Bay Beach, so you can swim and relax at your own pace, or we can take you to West End village instead. On Beach & Snorkel, we walk you down to the boat for the snorkel on the reef, right off West Bay Beach, and afterward you can stay on the beach at your own pace. If you'd like a chair, umbrella, showers and Wi-Fi all set up, there are beach club options for $20 to $30 more per person. <a href="#beaches">See the beach options</a></p>
+    <p class="top-beach">On all three, you get time at West Bay Beach. On Sloths & Monkeys and Sloths & Zipline, we drop you off a short walk from West Bay Beach, so you can swim and relax at your own pace, or we can take you to West End village instead. On Beach & Snorkel, we walk you down to the boat for the snorkel on the reef, right off West Bay Beach, and afterward you can stay on the beach at your own pace. If you'd like a chair, umbrella, showers and Wi-Fi all set up, there are beach club options for $20 to $30 more per person. <a href="#beaches"><span style="white-space:nowrap">See the beach options</span></a></p>
   </div>
 </section>
 
@@ -954,7 +962,7 @@ body>footer li a{display:inline-block;padding:12px 0}
       <li>
         <div>
           <strong>Henry Morgan resort beach club with pool or Paradise resort beach club with pool</strong>
-          <span class="desc">Chair, umbrella, showers, and Wi-Fi, plus a pool. Food and drinks come to your spot, at your own cost (Henry Morgan resort beach club with pool +$25 per person; Paradise resort beach club with pool +$30 per person).</span>
+          <span class="desc">Chair, umbrella, showers, and Wi-Fi, plus a pool. Food and drinks come to your spot, at your own cost.</span>
         </div>
         <span class="tag paid">+$25–30 per person</span>
       </li>
