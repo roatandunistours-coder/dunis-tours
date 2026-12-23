@@ -30,6 +30,7 @@ src="https://www.facebook.com/tr?id=1472104990939118&ev=PageView&noscript=1"
 /></noscript>
     <!-- End Meta Pixel Code -->
     <script src="/assets/lead-source.js"></script>
+    <script src="/assets/request-form.js"></script>
     <script>
       (function () {
         /* One Google Ads conversion action per channel. Messenger and Instagram labels
@@ -261,7 +262,20 @@ body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decorati
 .tour-cta{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin-top:10px}
 .tour-cta .btn-reserve{margin-top:0}
 .tour-row .btn-reserve::after{content:"";position:absolute;inset:0;z-index:1}
-.tour-cta .or-wa{position:relative;z-index:2;text-align:center}
+.tour-cta .or-wa,.tour-cta .request-link{position:relative;z-index:2;text-align:center}
+.request-link{display:none;align-items:center;justify-content:center;min-height:44px;padding:8px;font-size:13.5px;font-weight:650;color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+#request{display:none;padding:56px 0;background:var(--aqua)}
+#request h2{font-size:clamp(2rem, 6vw, 3.4rem);margin-bottom:8px}
+#request .intro{margin:0 0 18px;color:var(--muted);max-width:40rem}
+.request-form{display:grid;gap:14px;max-width:36rem;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--white)}
+.request-form label{display:grid;gap:6px;font-weight:650;color:var(--deep)}
+.request-form input,.request-form select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:inherit}
+.request-form input:focus-visible,.request-form select:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.request-form .btn{width:100%;min-height:44px}
+.request-form .btn-messenger{margin-top:4px}
+.request-status{margin:0;font-weight:650}
+.request-status a{color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+.hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .pay-cta-pair{margin:18px auto 0;align-items:center}
 .mobile-nav .cta-pair{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.16)}
 .mobile-nav .cta-pair .btn{display:inline-flex;width:auto;border-bottom:0;padding:13px 22px}
@@ -456,6 +470,7 @@ body>footer li a{display:inline-block;padding:12px 0}
 
 @media (max-width:600px){
   .wrap,.hero-copy{padding-right:72px}
+  #request{padding-bottom:88px}
   .pay-panel{padding-bottom:88px}
   body>footer{padding-bottom:88px}
 }
@@ -521,7 +536,7 @@ body>footer li a{display:inline-block;padding:12px 0}
 }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Roatan Dunis Tours","description":"Family-run private Roatan tours for families and friend groups, and big groups too. From couples to big family reunions, or the whole wedding party. Private tours with Dunis & his family team of trusted local driver-guides. 21 years on Roatán. All park entry fees & taxes included — only food, drinks, and tips are extra. Pickup at Isla Tropicale (formerly Mahogany Bay), the Port of Roatán in Coxen Hole, the airport, or your hotel.","url":"https://roatandunistours.com","telephone":"+50497754724","email":"roatandunistours@gmail.com","sameAs":["https://www.facebook.com/DunisTours","https://www.instagram.com/roatandunistours/"],"address":{"@type":"PostalAddress","addressLocality":"Roatán","addressRegion":"Bay Islands","addressCountry":"HN"}}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Roatan Dunis Tours","description":"Family-run private Roatan tours for families and friend groups, and big groups too. From couples to big family reunions, or the whole wedding party. Private tours with Dunis and his team. 22 years on Roatán. All park entry fees & taxes included — only food, drinks, and tips are extra. Pickup at Isla Tropicale (formerly Mahogany Bay), the Port of Roatán in Coxen Hole, the airport, or your hotel.","url":"https://roatandunistours.com","telephone":"+50497754724","email":"roatandunistours@gmail.com","sameAs":["https://www.facebook.com/DunisTours","https://www.instagram.com/roatandunistours/"],"address":{"@type":"PostalAddress","addressLocality":"Roatán","addressRegion":"Bay Islands","addressCountry":"HN"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -578,13 +593,13 @@ body>footer li a{display:inline-block;padding:12px 0}
   <div class="hero-copy">
     <p class="kicker">Family-run private tours on Roatán</p>
     <h1>Private Roatán tours for families and friend groups.</h1>
-    <p class="lead">Your own private driver for the day, from Dunis & his family team of trusted local driver-guides. 21 years on Roatán. Timed to your ship. There are no set start times. We plan every tour around your ship's schedule and have you back at the port at least 1 hour before all aboard. Pickup at Isla Tropicale (formerly Mahogany Bay), the Port of Roatán in Coxen Hole, the airport, or your hotel. Hotel pickups can be any time the guest wants.</p>
+    <p class="lead">Your own local driver and guide for the day. Dunis and his team have been showing guests Roatán for 22 years. Timed to your ship. There are no set start times. We plan every tour around your ship's schedule and have you back at the port at least 1 hour before all aboard. Pickup at Isla Tropicale (formerly Mahogany Bay), the Port of Roatán in Coxen Hole, the airport, or your hotel. Hotel pickups can be any time the guest wants.</p>
     <p class="from">From $40 per person<small>for groups of 4 or more</small></p>
     <div class="trust">
       <a class="chip" href="https://www.tripadvisor.com/Attraction_Review-g292019-d34741853-Reviews-Roatan_Dunis_Tours-Roatan_Bay_Islands.html" target="_blank" rel="noopener">
         <span class="stars" aria-hidden="true">★★★★★</span> 5.0 on TripAdvisor
       </a>
-      <span class="chip chip-group">21 Years Local · Family-Run</span>
+      <span class="chip chip-group">22 Years Local · Family-Run</span>
       <span class="chip">All Park Entry Fees & Taxes Included</span>
       <span class="chip">Isla Tropicale & Port of Roatán Pickup</span>
       <span class="chip">Back 1 Hr Before All Aboard</span>
@@ -774,7 +789,7 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$55</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-sloths-zipline" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20Zipline.">or WhatsApp</a></div>
+          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-sloths-zipline" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="request-link" href="#request">Request a booking</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20Zipline.">or WhatsApp</a></div>
         </div>
       </div>
       <div class="tour-row">
@@ -793,7 +808,7 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$60</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-sloths-snorkel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20Snorkel.">or WhatsApp</a></div>
+          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-sloths-snorkel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="request-link" href="#request">Request a booking</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20Snorkel.">or WhatsApp</a></div>
         </div>
       </div>
       <div class="tour-row">
@@ -812,7 +827,7 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$65</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-horseback-beach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Horseback%20%26%20Beach.">or WhatsApp</a></div>
+          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-horseback-beach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="request-link" href="#request">Request a booking</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Horseback%20%26%20Beach.">or WhatsApp</a></div>
         </div>
       </div>
       <div class="tour-row">
@@ -829,7 +844,7 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$70</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-little-french-key" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Little%20French%20Key.">or WhatsApp</a></div>
+          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-little-french-key" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="request-link" href="#request">Request a booking</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Little%20French%20Key.">or WhatsApp</a></div>
         </div>
       </div>
       <div class="tour-row">
@@ -849,7 +864,7 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$85</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-sloths-atv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20ATV.">or WhatsApp</a></div>
+          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-sloths-atv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="request-link" href="#request">Request a booking</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20ATV.">or WhatsApp</a></div>
         </div>
       </div>
       <div class="tour-row">
@@ -868,7 +883,7 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$105</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-ultimate-tour" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Ultimate%20Tour.">or WhatsApp</a></div>
+          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-ultimate-tour" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="request-link" href="#request">Request a booking</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Ultimate%20Tour.">or WhatsApp</a></div>
         </div>
       </div>
       <div class="tour-row">
@@ -887,7 +902,7 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$25</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-island-tour" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Island%20Tour.">or WhatsApp</a></div>
+          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-island-tour" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="request-link" href="#request">Request a booking</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Island%20Tour.">or WhatsApp</a></div>
         </div>
       </div>
       <div class="tour-row">
@@ -906,7 +921,7 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$35</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-sloths-monkeys" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20Monkeys.">or WhatsApp</a></div>
+          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-sloths-monkeys" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="request-link" href="#request">Request a booking</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20Monkeys.">or WhatsApp</a></div>
         </div>
       </div>
       <div class="tour-row">
@@ -925,7 +940,7 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$50</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-beach-snorkel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Beach%20%26%20Snorkel.">or WhatsApp</a></div>
+          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-beach-snorkel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="request-link" href="#request">Request a booking</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Beach%20%26%20Snorkel.">or WhatsApp</a></div>
         </div>
       </div>
       <div class="tour-row">
@@ -942,11 +957,67 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$45</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-east-end" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20East%20End%3A%20Oak%20Ridge%20Mangrove%20Canals%20%26%20Punta%20Gorda%20Garifuna%20Dancing.">or WhatsApp</a></div>
+          <div class="tour-cta"><a class="btn btn-messenger btn-reserve" href="https://m.me/61578561253018?ref=W-east-end" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Check my date on Messenger</a><a class="request-link" href="#request">Request a booking</a><a class="or-wa" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20East%20End%3A%20Oak%20Ridge%20Mangrove%20Canals%20%26%20Punta%20Gorda%20Garifuna%20Dancing.">or WhatsApp</a></div>
         </div>
       </div>
     </div>
     <p class="ask">Want a different mix? Just ask us.</p>
+  </div>
+</section>
+
+<section id="request" aria-labelledby="request-title">
+  <div class="wrap">
+    <h2 id="request-title">Request your booking</h2>
+    <form class="request-form" id="request-form" novalidate>
+      <label>Tour
+        <select name="tour" required>
+          <option value="">Choose a tour</option>
+          <option>Sloths &amp; Zipline</option>
+          <option>Sloths &amp; Snorkel</option>
+          <option>Horseback &amp; Beach</option>
+          <option>Little French Key</option>
+          <option>Sloths &amp; ATV</option>
+          <option>Ultimate Tour</option>
+          <option>Island Tour</option>
+          <option>Sloths &amp; Monkeys</option>
+          <option>Beach &amp; Snorkel</option>
+          <option>East End: Oak Ridge Mangrove Canals &amp; Punta Gorda Garifuna Dancing</option>
+          <option>Not sure yet / custom day</option>
+        </select>
+      </label>
+      <label>Date
+        <input type="date" name="date" required>
+      </label>
+      <label>Ship or hotel
+        <input type="text" name="ship_or_hotel" autocomplete="organization">
+      </label>
+      <label>Adults
+        <input type="number" name="adults" min="1" step="1" required>
+      </label>
+      <label>Kids under 6
+        <input type="number" name="kids" min="0" step="1">
+      </label>
+      <label>Name
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label>WhatsApp number
+        <input type="tel" name="whatsapp" autocomplete="tel" placeholder="Optional">
+      </label>
+      <div class="hp-field" aria-hidden="true">
+        <label>Company
+          <input type="text" name="company" tabindex="-1" autocomplete="off">
+        </label>
+      </div>
+      <input type="hidden" name="ref" value="W-form">
+      <input type="hidden" name="src" value="W">
+      <div class="cf-turnstile"></div>
+      <button class="btn btn-deep" type="submit">Send request</button>
+      <p class="request-status" id="request-status" role="status" hidden></p>
+      <a class="btn btn-messenger" id="request-ms" href="https://m.me/61578561253018?ref=W-form" target="_blank" rel="noopener">Prefer Messenger? Message us here</a>
+    </form>
   </div>
 </section>
 
@@ -998,7 +1069,7 @@ body>footer li a{display:inline-block;padding:12px 0}
     </figure>
     <div class="meet-copy">
       <h2 id="meet-title">Meet Dunis</h2>
-      <p class="bio">Dunis is our founder and face, with 21 years as a local driver and guide on Roatán, and Roatán Dunis Tours is family-run: Dunis & his family team of trusted local driver-guides. They time every day to your ship, know the island’s best stops, and keep your group together: a car for couples, vans for families, and a bus for the really big groups.</p>
+      <p class="bio">Dunis is our founder and face, with 22 years on Roatán. Private tours with Dunis and his team. They time every day to your ship, know the island’s best stops, and keep your group together: a car for couples, vans for families, and a bus for the really big groups.</p>
     </div>
     <figure class="meet-sign">
       <picture>
@@ -1131,7 +1202,7 @@ body>footer li a{display:inline-block;padding:12px 0}
   <div class="wrap foot-grid">
     <div>
       <p class="foot-brand">Roatán Dunis Tours</p>
-      <p>Family-run private Roatán tours with Dunis & his family team of local driver-guides. 21 years on Roatán.</p>
+      <p>Private tours with Dunis and his team. 22 years on Roatán.</p>
       <ul class="foot-social">
         <li><a href="https://www.facebook.com/DunisTours" target="_blank" rel="noopener">Facebook</a></li>
         <li><a href="https://www.instagram.com/roatandunistours/" target="_blank" rel="noopener">Instagram</a></li>
