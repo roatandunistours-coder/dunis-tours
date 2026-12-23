@@ -1,5 +1,6 @@
 /* Booking request form. Leave FORM_ENDPOINT empty to keep the form off the page. */
 var FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+var RELAY_URL = 'https://dunis-form-relay.dunis-tours.workers.dev/form';
 var FORM_ACCESS_KEY = '9bacdbce-cb44-4c2b-b47a-2ad62a5ac645';
 var TURNSTILE_SITEKEY = '';
 
@@ -117,6 +118,32 @@ var TURNSTILE_SITEKEY = '';
         src: leadSource()
       };
       if (TURNSTILE_SITEKEY) payload.turnstile = turnstileToken();
+
+      // Also notify Bookings through the relay. Fire-and-forget: the status shown depends only on Web3Forms.
+      if (RELAY_URL) {
+        try {
+          var relayPayload = {
+            botcheck: '',
+            ref: payload.ref,
+            src: payload.src,
+            name: payload.name,
+            email: payload.email,
+            whatsapp: payload.whatsapp,
+            tour: tour,
+            date: date,
+            ship_or_hotel: payload.ship_or_hotel,
+            adults: payload.adults,
+            kids: payload.kids,
+            message: fieldValue(form, 'message')
+          };
+          fetch(RELAY_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(relayPayload),
+            keepalive: true
+          }).catch(function () {});
+        } catch (e) {}
+      }
 
       fetch(FORM_ENDPOINT, {
         method: 'POST',
