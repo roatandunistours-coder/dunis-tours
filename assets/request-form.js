@@ -1,10 +1,11 @@
-/* Booking request form. Leave both constants empty to keep the form off the page. */
-var FORM_ENDPOINT = '';
+/* Booking request form. Leave FORM_ENDPOINT empty to keep the form off the page. */
+var FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+var FORM_ACCESS_KEY = '9bacdbce-cb44-4c2b-b47a-2ad62a5ac645';
 var TURNSTILE_SITEKEY = '';
 
 (function () {
-  var SUCCESS = "Thanks! We'll message you shortly with your price.";
-  var ERROR = 'Something went wrong. Please message us on Messenger instead.';
+  var SUCCESS = "We'll message you shortly with your price.";
+  var ERROR = 'Please use the Messenger button below.';
 
   function ready(fn) {
     if (document.readyState === 'loading') {
@@ -20,30 +21,11 @@ var TURNSTILE_SITEKEY = '';
     return 'W';
   }
 
-  function messengerHref() {
-    var link = document.getElementById('request-ms');
-    return link && link.href ? link.href : 'https://m.me/61578561253018?ref=W-form';
-  }
-
-  function showStatus(kind, withLink) {
+  function showStatus(kind) {
     var status = document.getElementById('request-status');
     if (!status) return;
     status.hidden = false;
-    status.textContent = '';
-    if (kind === 'success') {
-      status.textContent = SUCCESS;
-      return;
-    }
-    if (withLink) {
-      var anchor = document.createElement('a');
-      anchor.href = messengerHref();
-      anchor.target = '_blank';
-      anchor.rel = 'noopener';
-      anchor.textContent = ERROR;
-      status.appendChild(anchor);
-    } else {
-      status.textContent = ERROR;
-    }
+    status.textContent = kind === 'success' ? SUCCESS : ERROR;
   }
 
   function turnstileToken() {
@@ -79,6 +61,18 @@ var TURNSTILE_SITEKEY = '';
     return field ? String(field.value || '').replace(/^\s+|\s+$/g, '') : '';
   }
 
+  function botcheckFilled(form) {
+    var field = form.elements.botcheck;
+    if (!field) return false;
+    if (field.type === 'checkbox') return field.checked;
+    return String(field.value || '').replace(/^\s+|\s+$/g, '') !== '';
+  }
+
+  function subjectFor(tour, date) {
+    if (!tour || !date) return 'Booking request – website';
+    return 'Booking request – ' + tour + ' – ' + date;
+  }
+
   ready(function () {
     var form = document.getElementById('request-form');
     if (!form) return;
@@ -94,7 +88,7 @@ var TURNSTILE_SITEKEY = '';
     form.addEventListener('submit', function (event) {
       event.preventDefault();
 
-      if (fieldValue(form, 'company')) {
+      if (botcheckFilled(form)) {
         showStatus('success');
         return;
       }
@@ -104,30 +98,40 @@ var TURNSTILE_SITEKEY = '';
         return;
       }
 
+      var tour = fieldValue(form, 'tour');
+      var date = fieldValue(form, 'date');
       var payload = {
-        tour: fieldValue(form, 'tour'),
-        date: fieldValue(form, 'date'),
+        access_key: FORM_ACCESS_KEY,
+        subject: subjectFor(tour, date),
+        from_name: 'Roatán Dunis Tours website',
+        tour: tour,
+        date: date,
         ship_or_hotel: fieldValue(form, 'ship_or_hotel'),
         adults: fieldValue(form, 'adults'),
         kids: fieldValue(form, 'kids'),
         name: fieldValue(form, 'name'),
         email: fieldValue(form, 'email'),
         whatsapp: fieldValue(form, 'whatsapp'),
-        company: '',
+        botcheck: '',
         ref: fieldValue(form, 'ref') || 'W-form',
-        src: leadSource(),
-        turnstile: turnstileToken()
+        src: leadSource()
       };
+      if (TURNSTILE_SITEKEY) payload.turnstile = turnstileToken();
 
       fetch(FORM_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
         body: JSON.stringify(payload)
       }).then(function (response) {
-        if (!response.ok) throw new Error('bad status');
-        showStatus('success');
+        return response.json().then(function (data) {
+          if (!response.ok || !data || data.success !== true) throw new Error('bad status');
+          showStatus('success');
+        });
       }).catch(function () {
-        showStatus('error', true);
+        showStatus('error');
       });
     });
   });
