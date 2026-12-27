@@ -30,6 +30,7 @@ src="https://www.facebook.com/tr?id=1472104990939118&ev=PageView&noscript=1"
 /></noscript>
     <!-- End Meta Pixel Code -->
     <script src="/assets/lead-source.js"></script>
+    <script src="/assets/request-form.js"></script>
     <script>
       (function () {
         /* One Google Ads conversion action per channel. Messenger and Instagram labels
@@ -301,8 +302,24 @@ body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decorati
 .rate-label{margin:4px 0 0 10px;font-size:11.5px;font-weight:500;font-style:italic;color:var(--muted);text-align:left}
 .card .rate-label{margin-left:6px}
 @media (max-width:599px){.rate-label{margin-left:4px}.card .rate-label{margin-left:6px}}
-.btn-reserve{background:var(--deep);color:#fff;padding:8.5px 19px;font-size:14px}
-.tour-row:hover .btn-reserve{filter:brightness(1.12)}
+.btn-check{background:var(--deep);color:#fff;padding:8.5px 19px;font-size:14px}
+.tour-row:hover .btn-check{filter:brightness(1.12)}
+.request-link{display:none;align-items:center;justify-content:center;min-height:44px;padding:8px;font-size:13.5px;font-weight:650;color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+#request{display:none;padding:56px 0;background:var(--aqua)}
+#request h2{font-size:clamp(2rem, 6vw, 3.4rem);margin-bottom:8px}
+#request .intro{margin:0 0 18px;color:var(--muted);max-width:40rem}
+.request-form{display:grid;gap:14px;width:100%;max-width:36rem;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--white)}
+.request-form label{display:grid;gap:6px;font-weight:650;color:var(--deep)}
+.request-form input,.request-form select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:inherit}
+.request-form input:focus-visible,.request-form select:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.request-form .btn{width:100%;min-height:44px}
+.request-form .btn-messenger{margin-top:4px}
+.request-status{margin:0;font-weight:650}
+.request-status a{color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+.request-deposit{margin:0;font-size:14px;font-weight:650;color:var(--muted);text-align:center}
+.hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.tour-block{display:grid;gap:2px}
+.card .request-link{margin-top:2px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;font-style:normal}
 .card .btn{margin-top:auto;width:100%}
 .card-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
@@ -349,7 +366,7 @@ body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decorati
 .tour-row .blurb{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .tour-row .rate-block{grid-column:1 / -1;margin:0}
 .tour-row .rate{flex:1;min-width:4.8rem}
-.tour-row .btn-reserve{width:100%;margin-top:10px}
+.tour-row .btn-check{width:100%;margin-top:10px}
 @media (max-width:599px){.rates{flex-wrap:nowrap;gap:6px}.rates .rate{flex:1 1 0;min-width:0;padding:8px 4px}.rates .rate strong{font-size:1.15rem}.rates .rate span{font-size:11.5px;line-height:1.2;white-space:nowrap;letter-spacing:-0.01em}}
 .ask{margin:18px 0 0;font-weight:650;color:var(--deep)}
 
@@ -437,6 +454,9 @@ body>footer li a{display:inline-block;padding:12px 0}
 
 @media (max-width:600px){
   .top-beach,.faq{padding-right:72px}
+  #request{padding-bottom:88px}
+  #request .wrap{width:100%;padding-left:16px;padding-right:16px}
+  .request-form{width:100%;max-width:none;padding:16px}
 }
 
 @media (min-width:600px){
@@ -447,7 +467,8 @@ body>footer li a{display:inline-block;padding:12px 0}
   .tour-row .rates{justify-content:flex-end;flex:0 0 auto;flex-wrap:nowrap}
   .tour-row .rate{flex:0 0 auto;min-width:5.2rem}
   .tour-row .rate-label{grid-column:1;grid-row:2;text-align:left;margin:0 0 0 10px}
-  .tour-row .btn-reserve{grid-column:2;grid-row:1;width:auto;margin:0}
+  .tour-row .btn-check{grid-column:2;grid-row:1;width:auto;margin:0}
+  .tour-block .request-link{justify-self:end}
 }
 @media (min-width:1000px){
   .tour-row .rate-block{grid-column:auto;margin-top:0}
@@ -620,6 +641,7 @@ body>footer li a{display:inline-block;padding:12px 0}
           <div class="card-actions">
             <a class="btn btn-messenger" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
             <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20Monkeys.">Check my date</a>
+            <a class="request-link" href="#request">Book with a form</a>
           </div>
         </div>
       </article>
@@ -644,6 +666,7 @@ body>footer li a{display:inline-block;padding:12px 0}
           <div class="card-actions">
             <a class="btn btn-messenger" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
             <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20Zipline.">Check my date</a>
+            <a class="request-link" href="#request">Book with a form</a>
           </div>
         </div>
       </article>
@@ -668,6 +691,7 @@ body>footer li a{display:inline-block;padding:12px 0}
           <div class="card-actions">
             <a class="btn btn-messenger" href="https://m.me/61578561253018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.89 1.19 5.4 3.14 7.17V22l2.88-1.58c1.23.34 2.57.53 3.98.53 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm.99 12.66-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72-5.47 5.81z"/></svg> Say hi on Messenger</a>
             <a class="btn btn-deep" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Beach%20%26%20Snorkel.">Check my date</a>
+            <a class="request-link" href="#request">Book with a form</a>
           </div>
         </div>
       </article>
@@ -738,6 +762,7 @@ body>footer li a{display:inline-block;padding:12px 0}
     <h2 id="menu-title">All ten tours</h2>
     <p class="intro">Every tour is private, for 1 guest or more, except Little French Key, which is for groups of 4 or more. Prices are per person, and the price drops for groups of 4 or more. Groups of 3 pay $5 more each. Groups of 8–14 save $10 each, and groups of 15 or more save $15 each. Kids under 3 ride free.</p>
     <div class="tour-list">
+      <div class="tour-block">
       <a class="tour-row" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20Zipline.">
         <figure class="thumb"><img src="img/groups/tour-bridge.webp" width="900" height="1200" loading="lazy" alt="A hanging bridge on the zipline course in Roatan"></figure>
         <div>
@@ -754,9 +779,12 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$55</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <span class="btn btn-reserve">Check my date</span>
+          <span class="btn btn-check">Check my date</span>
         </div>
       </a>
+      <a class="request-link" href="#request">Book with a form</a>
+      </div>
+      <div class="tour-block">
       <a class="tour-row" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20Snorkel.">
         <figure class="thumb"><img src="img/groups/gallery-boat.webp" width="1000" height="660" loading="lazy" alt="A group on a mangrove boat, part of a snorkel tour in Roatan"></figure>
         <div>
@@ -773,9 +801,12 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$60</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <span class="btn btn-reserve">Check my date</span>
+          <span class="btn btn-check">Check my date</span>
         </div>
       </a>
+      <a class="request-link" href="#request">Book with a form</a>
+      </div>
+      <div class="tour-block">
       <a class="tour-row" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Horseback%20%26%20Beach.">
         <figure class="thumb"><img src="img/groups/tour-horseback.webp" width="960" height="720" loading="lazy" alt="Riders on horseback in the Caribbean shallows"></figure>
         <div>
@@ -792,9 +823,12 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$65</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <span class="btn btn-reserve">Check my date</span>
+          <span class="btn btn-check">Check my date</span>
         </div>
       </a>
+      <a class="request-link" href="#request">Book with a form</a>
+      </div>
+      <div class="tour-block">
       <a class="tour-row" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Little%20French%20Key.">
         <figure class="thumb"><img src="img/groups/tour-mangrove.webp" width="867" height="1156" loading="lazy" alt="A boat in a mangrove canal on Roatan"></figure>
         <div>
@@ -809,9 +843,12 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$70</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <span class="btn btn-reserve">Check my date</span>
+          <span class="btn btn-check">Check my date</span>
         </div>
       </a>
+      <a class="request-link" href="#request">Book with a form</a>
+      </div>
+      <div class="tour-block">
       <a class="tour-row" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20ATV.">
         <figure class="thumb"><img src="img/groups/tour-atv-water.webp" width="1000" height="750" loading="lazy" alt="ATVs crossing a muddy stream on a jungle trail in Roatan">
         </figure>
@@ -829,9 +866,12 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$85</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <span class="btn btn-reserve">Check my date</span>
+          <span class="btn btn-check">Check my date</span>
         </div>
       </a>
+      <a class="request-link" href="#request">Book with a form</a>
+      </div>
+      <div class="tour-block">
       <a class="tour-row" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Ultimate%20Tour.">
         <figure class="thumb"><img src="img/groups/gallery-hilltop.webp" width="1000" height="1333" loading="lazy" alt="A group at a hilltop lookout on a private tour of Roatan"></figure>
         <div>
@@ -848,9 +888,12 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$105</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <span class="btn btn-reserve">Check my date</span>
+          <span class="btn btn-check">Check my date</span>
         </div>
       </a>
+      <a class="request-link" href="#request">Book with a form</a>
+      </div>
+      <div class="tour-block">
       <a class="tour-row" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Island%20Tour.">
         <figure class="thumb"><img src="img/groups/tour-photostop.webp" width="1000" height="750" loading="lazy" alt="A scenic photo stop on the Island Tour in Roatan"></figure>
         <div>
@@ -867,9 +910,12 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$25</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <span class="btn btn-reserve">Check my date</span>
+          <span class="btn btn-check">Check my date</span>
         </div>
       </a>
+      <a class="request-link" href="#request">Book with a form</a>
+      </div>
+      <div class="tour-block">
       <a class="tour-row" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Sloths%20%26%20Monkeys.">
         <figure class="thumb"><img src="img/groups/tour-sloth.webp" width="700" height="933" loading="lazy" alt="A sloth in the trees on a Roatan tour"></figure>
         <div>
@@ -886,9 +932,12 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$35</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <span class="btn btn-reserve">Check my date</span>
+          <span class="btn btn-check">Check my date</span>
         </div>
       </a>
+      <a class="request-link" href="#request">Book with a form</a>
+      </div>
+      <div class="tour-block">
       <a class="tour-row" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20Beach%20%26%20Snorkel.">
         <figure class="thumb"><img src="img/groups/beach-westbay.webp" width="1400" height="788" loading="lazy" alt="Turquoise water and shoreline at West Bay Beach on Roatan"></figure>
         <div>
@@ -905,9 +954,12 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$50</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <span class="btn btn-reserve">Check my date</span>
+          <span class="btn btn-check">Check my date</span>
         </div>
       </a>
+      <a class="request-link" href="#request">Book with a form</a>
+      </div>
+      <div class="tour-block">
       <a class="tour-row" href="https://wa.me/50497754724?text=Hi%21%20I%27m%20interested%20in%20East%20End%3A%20Oak%20Ridge%20Mangrove%20Canals%20%26%20Punta%20Gorda%20Garifuna%20Dancing.">
         <figure class="thumb"><img src="img/groups/gallery-boat.webp" width="1000" height="660" loading="lazy" alt="Dunis and guests on a boat in the Oak Ridge mangrove canals on the east end of Roatan"></figure>
         <div>
@@ -922,11 +974,70 @@ body>footer li a{display:inline-block;padding:12px 0}
             <div class="rate"><strong>$45</strong><span>15 or more</span></div>
           </div>
           <p class="rate-label">*Price per person</p>
-          <span class="btn btn-reserve">Check my date</span>
+          <span class="btn btn-check">Check my date</span>
         </div>
       </a>
+      <a class="request-link" href="#request">Book with a form</a>
+      </div>
     </div>
     <p class="ask">Want a different mix? Just ask us.</p>
+  </div>
+</section>
+
+
+<section id="request" aria-labelledby="request-title">
+  <div class="wrap">
+    <h2 id="request-title">Book your tour</h2>
+    <form class="request-form" id="request-form" novalidate>
+      <label>Tour
+        <select name="tour" required>
+          <option value="">Choose a tour</option>
+          <option>Sloths &amp; Zipline</option>
+          <option>Sloths &amp; Snorkel</option>
+          <option>Horseback &amp; Beach</option>
+          <option>Little French Key</option>
+          <option>Sloths &amp; ATV</option>
+          <option>Ultimate Tour</option>
+          <option>Island Tour</option>
+          <option>Sloths &amp; Monkeys</option>
+          <option>Beach &amp; Snorkel</option>
+          <option>East End: Oak Ridge Mangrove Canals &amp; Punta Gorda Garifuna Dancing</option>
+          <option>Not sure yet / custom day</option>
+        </select>
+      </label>
+      <label>Date
+        <input type="date" name="date" required>
+      </label>
+      <label>Ship or hotel
+        <input type="text" name="ship_or_hotel" autocomplete="organization">
+      </label>
+      <label>Adults
+        <input type="number" name="adults" min="1" step="1" required>
+      </label>
+      <label>Kids 3–5
+        <input type="number" name="kids_3_5" min="0" step="1">
+      </label>
+      <label>Kids under 3 (free)
+        <input type="number" name="kids_under_3" min="0" step="1">
+      </label>
+      <label>Name
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label>WhatsApp number
+        <input type="tel" name="whatsapp" autocomplete="tel" placeholder="Optional">
+      </label>
+      <input class="hp-field" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="ref" value="W-form">
+      <input type="hidden" name="src" value="W">
+      <div class="cf-turnstile"></div>
+      <button class="btn btn-deep" type="submit">Send request</button>
+      <p class="request-deposit">A 30% deposit books your tour.</p>
+      <p class="request-status" id="request-status" role="status" hidden></p>
+      <a class="btn btn-messenger" id="request-ms" href="https://m.me/61578561253018?ref=W-form" target="_blank" rel="noopener">Prefer Messenger? Message us here</a>
+    </form>
   </div>
 </section>
 
