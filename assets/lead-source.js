@@ -142,6 +142,8 @@
   function withRef(text, leadCode) {
     var suffix = '(ref ' + leadCode + ')';
     var raw = String(text || '');
+    /* Keep the website form source tag. Channel letters must not replace W-form. */
+    if (/\(ref W-form\)/.test(raw)) return raw;
     var ownLine = REF_LINE_RE.test(raw);
     var base = raw.replace(REF_RE, '');
     if (ownLine) {
