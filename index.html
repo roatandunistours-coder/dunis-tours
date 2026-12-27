@@ -310,8 +310,9 @@ body>footer a.btn-messenger,body>footer a.btn-instagram{color:#fff;text-decorati
 #request .intro{margin:0 0 18px;color:var(--muted);max-width:40rem}
 .request-form{display:grid;gap:14px;width:100%;max-width:36rem;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--white)}
 .request-form label{display:grid;gap:6px;font-weight:650;color:var(--deep)}
-.request-form input,.request-form select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:inherit}
-.request-form input:focus-visible,.request-form select:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.request-form input,.request-form select,.request-form textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:inherit}
+.request-form textarea{min-height:96px;resize:vertical}
+.request-form input:focus-visible,.request-form select:focus-visible,.request-form textarea:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
 .request-form .btn{width:100%;min-height:44px}
 .request-form .btn-messenger{margin-top:4px}
 .request-status{margin:0;font-weight:650}
@@ -1028,6 +1029,9 @@ body>footer li a{display:inline-block;padding:12px 0}
       </label>
       <label>WhatsApp number
         <input type="tel" name="whatsapp" autocomplete="tel" placeholder="Optional">
+      </label>
+      <label>Anything else?
+        <textarea name="message" rows="3" placeholder="Optional"></textarea>
       </label>
       <input class="hp-field" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="ref" value="W-form">

@@ -62,13 +62,6 @@ var TURNSTILE_SITEKEY = '';
     return field ? String(field.value || '').replace(/^\s+|\s+$/g, '') : '';
   }
 
-  function countValue(form, name) {
-    var raw = fieldValue(form, name);
-    if (!raw) return 0;
-    var n = parseInt(raw, 10);
-    return isNaN(n) || n < 0 ? 0 : n;
-  }
-
   function botcheckFilled(form) {
     var field = form.elements.botcheck;
     if (!field) return false;
@@ -108,9 +101,6 @@ var TURNSTILE_SITEKEY = '';
 
       var tour = fieldValue(form, 'tour');
       var date = fieldValue(form, 'date');
-      var kids35 = fieldValue(form, 'kids_3_5');
-      var kidsUnder3 = fieldValue(form, 'kids_under_3');
-      var kidsTotal = String(countValue(form, 'kids_3_5') + countValue(form, 'kids_under_3'));
       var payload = {
         access_key: FORM_ACCESS_KEY,
         subject: subjectFor(tour, date),
@@ -119,12 +109,12 @@ var TURNSTILE_SITEKEY = '';
         date: date,
         ship_or_hotel: fieldValue(form, 'ship_or_hotel'),
         adults: fieldValue(form, 'adults'),
-        kids: kidsTotal,
-        kids_3_5: kids35,
-        kids_under_3: kidsUnder3,
+        kids_3_5: fieldValue(form, 'kids_3_5'),
+        kids_under_3: fieldValue(form, 'kids_under_3'),
         name: fieldValue(form, 'name'),
         email: fieldValue(form, 'email'),
         whatsapp: fieldValue(form, 'whatsapp'),
+        message: fieldValue(form, 'message'),
         botcheck: '',
         ref: fieldValue(form, 'ref') || 'W-form',
         src: leadSource()
@@ -145,10 +135,9 @@ var TURNSTILE_SITEKEY = '';
             date: date,
             ship_or_hotel: payload.ship_or_hotel,
             adults: payload.adults,
-            kids: payload.kids,
             kids_3_5: payload.kids_3_5,
             kids_under_3: payload.kids_under_3,
-            message: fieldValue(form, 'message')
+            message: payload.message
           };
           fetch(RELAY_URL, {
             method: 'POST',
